@@ -69,6 +69,14 @@ class ComplexMap:
         
         raise Exception(f"Cound not item in map {item_to_search}")
 
+    def find_all_items(self, item_to_search):
+        found_positions = []
+        for pos, item in self.map.items():
+            if item == item_to_search:
+                found_positions.append(pos)
+
+        return found_positions
+
 
 class MapGraph:
     def __init__(self):
