@@ -1,11 +1,12 @@
 from utils import get_data
 
+
 def shortest_repeat_length(barcode):
     if not barcode:
         return 0
 
     if len(set(barcode) - {"?"}) <= 1:
-            return 1
+        return 1
 
     # Mark the positions occupied by each known character.
     masks = {}
@@ -26,10 +27,10 @@ def shortest_repeat_length(barcode):
     # A length works if none of its multiples is a conflict distance.
     for length in range(1, len(barcode) + 1):
         if all(
-            not ((conflicts >> distance) & 1)
-            for distance in range(length, len(barcode), length)
+            not ((conflicts >> distance) & 1) for distance in range(length, len(barcode), length)
         ):
             return length
+
 
 def solve():
     data = get_data(4)

@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "advent-of-code"
+version = "0.1.0"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+# Enable F401 (unused imports) and other useful checks
+select = [
+    "F401",  # unused imports
+    "F841",  # unused variables
+    "E",     # pycodestyle errors
+    "W",     # pycodestyle warnings
+    "I",     # isort (import sorting)
+]
+
+# Ignore specific rules if needed
+ignore = [
+    "E501",  # line too long (ruff format handles this)
+]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"

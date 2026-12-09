@@ -1,9 +1,10 @@
 from utils import get_data
 
-def solve():
-    data = get_data(8)
 
-    part1 = 'TODO'
-    part2 = 'TODO'
+def solve():
+    _ = get_data(8)
+
+    part1 = "TODO"
+    part2 = "TODO"
 
     return part1, part2

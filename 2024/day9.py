@@ -1,5 +1,6 @@
 from utils import get_data
 
+
 class Node:
     def __init__(self, size, is_free, file_id=None, pos=0):
         self.size = size
@@ -9,13 +10,14 @@ class Node:
         self.prev = None
         self.next = None
 
+
 def compactMem1(nbs):
     idx = 0
     empty = False
     mems = []
     for nb in nbs:
         if empty:
-            mems.extend(nb*".")
+            mems.extend(nb * ".")
         else:
             mems.extend([str(idx)] * nb)
             idx += 1
@@ -23,10 +25,10 @@ def compactMem1(nbs):
 
     idx1 = 0
     idx2 = len(mems) - 1
-    while(idx1 < idx2):
-        if(mems[idx1] != "."):
+    while idx1 < idx2:
+        if mems[idx1] != ".":
             idx1 += 1
-        elif(mems[idx2] == "."):
+        elif mems[idx2] == ".":
             idx2 -= 1
         else:
             mems[idx1] = mems[idx2]
@@ -41,7 +43,7 @@ def compactMem2(disk_map):
     # Build linked list
     head = tail = None
     pos = file_id = 0
-    
+
     for i, size in enumerate(disk_map):
         is_free = i % 2 == 1
         if size > 0:
@@ -55,7 +57,7 @@ def compactMem2(disk_map):
             pos += size
         if not is_free:
             file_id += 1
-    
+
     # Index first free block of each size
     first_free = [None] * 10
     node = head
@@ -65,7 +67,7 @@ def compactMem2(disk_map):
                 if first_free[s] is None:
                     first_free[s] = node
         node = node.next
-    
+
     # Move files from right to left
     current = tail
     while current:
@@ -80,7 +82,7 @@ def compactMem2(disk_map):
                 target.size = current.size
                 current.is_free = True
                 current.file_id = None
-                
+
                 # Split free space if needed
                 new_free = None
                 if remaining > 0:
@@ -90,7 +92,7 @@ def compactMem2(disk_map):
                     if target.next:
                         target.next.prev = new_free
                     target.next = new_free
-                
+
                 # Update free index
                 for s in range(1, 10):
                     if first_free[s] == target:
@@ -104,7 +106,7 @@ def compactMem2(disk_map):
                                 runner = runner.next
                             first_free[s] = runner if runner and runner.pos < current.pos else None
         current = prev
-    
+
     # Render result
     result = []
     node = head
@@ -114,16 +116,13 @@ def compactMem2(disk_map):
     return result
 
 
-
 def solve():
     data = get_data(9)
     nbs = [int(item) for item in list(data)]
     mem1 = compactMem1(nbs)
     mem2 = compactMem2(nbs)
 
-    part1 = sum([int(item)*idx for idx, item in enumerate(mem1) if item != "."])
-    part2 = sum([int(item)*idx for idx, item in enumerate(mem2) if item != "."])
-    
+    part1 = sum([int(item) * idx for idx, item in enumerate(mem1) if item != "."])
+    part2 = sum([int(item) * idx for idx, item in enumerate(mem2) if item != "."])
+
     return part1, part2
-
-

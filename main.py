@@ -1,9 +1,10 @@
-import sys
-import os
 import importlib
-from pathlib import Path
+import os
+import sys
 import time
 import traceback
+from pathlib import Path
+
 
 def main():
     if len(sys.argv) < 3:
@@ -28,9 +29,9 @@ def main():
     # Python modules usually shouldn't start with numbers, but importlib can handle it if it's a folder.
     # However, `import 2024.day1` is invalid syntax.
     # We can use importlib.import_module("2024.day1")
-    
+
     module_name = f"{year}.day{day}"
-    
+
     try:
         print(f"Running Advent of Code {year} Day {day}...")
         start_time = time.time()
@@ -46,6 +47,7 @@ def main():
     except Exception as e:
         print(f"Error running day {day}: {e}")
         traceback.print_exc()
+
 
 if __name__ == "__main__":
     main()

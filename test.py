@@ -1,9 +1,8 @@
-import sys
-import os
 import importlib
 import json
+import os
+import sys
 import time
-import traceback
 from pathlib import Path
 
 # Emojis
@@ -14,8 +13,10 @@ UNKNOWN = "⬜"
 
 nb_seconds_runtime_threshold = 3.0
 
+
 def printLine(day, run_status, exec_time, part1_answer, part2_answer):
     print(f"{day:<6} {run_status:<12} {exec_time:<16} {part1_answer:<15} {part2_answer:<15}")
+
 
 def main():
     # Setup path
@@ -35,7 +36,9 @@ def main():
         with open(f"data/{year}/answers.json", "r") as f:
             answers = json.load(f)
     except FileNotFoundError:
-        print(f"Warn: data/{year}/answers.json not found, you will get warning for all answer check")
+        print(
+            f"Warn: data/{year}/answers.json not found, you will get warning for all answer check"
+        )
         answers = {}
 
     printLine("Day", "Run status", "Execution time", "Part 1 answer", "Part 2 answer")
@@ -57,36 +60,36 @@ def main():
     for day in days:
         day_str = str(day)
         module_name = f"{year}.day{day}"
-        
+
         status_icon = ERROR
         time_icon = ""
         time_str = ""
         p1_icon = ERROR
         p2_icon = ERROR
-        
+
         try:
             # Import and run
             start_time = time.time()
             module = importlib.import_module(module_name)
-            
-            if not hasattr(module, 'solve'):
-                 printLine(day, WARN, 'No solve()', '-', '-')
-                 continue
+
+            if not hasattr(module, "solve"):
+                printLine(day, WARN, "No solve()", "-", "-")
+                continue
 
             part1, part2 = module.solve()
             end_time = time.time()
             duration = end_time - start_time
-            
+
             # Status: Ran without error
             status_icon = CHECK
-            
+
             # Time check
             time_str = f"{duration:.4f}s"
             if duration < nb_seconds_runtime_threshold:
                 time_icon = CHECK
             else:
                 time_icon = WARN
-            
+
             # Answer check
             expected = answers.get(day_str)
             if expected:
@@ -95,25 +98,26 @@ def main():
                     p1_icon = CHECK
                 else:
                     p1_icon = ERROR
-                
+
                 if str(part2) == str(expected[1]):
                     p2_icon = CHECK
                 else:
                     p2_icon = ERROR
             else:
-                p1_icon = WARN # No answer known
+                p1_icon = WARN  # No answer known
                 p2_icon = WARN
 
             time_display = f"{time_icon} {time_str}"
             printLine(day, status_icon, time_display, p1_icon, p2_icon)
 
         except ImportError:
-             # Day not implemented yet
-             printLine(day, UNKNOWN, UNKNOWN, UNKNOWN, UNKNOWN)
-             pass
+            # Day not implemented yet
+            printLine(day, UNKNOWN, UNKNOWN, UNKNOWN, UNKNOWN)
+            pass
         except Exception:
             # Error during run
-            printLine(day, ERROR, 'Error', '-', '-')
+            printLine(day, ERROR, "Error", "-", "-")
+
 
 if __name__ == "__main__":
     main()

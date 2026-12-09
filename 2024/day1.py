@@ -1,5 +1,6 @@
 from utils import get_data
 
+
 def solve():
     data = get_data(1)
 
@@ -16,5 +17,5 @@ def solve():
 
     part1 = sum([abs(elem - list2[idx]) for idx, elem in enumerate(list1)])
     part2 = sum([i * list2.count(i) for i in list1])
-    
+
     return part1, part2

@@ -1,31 +1,35 @@
 from collections import Counter
+
 from utils import get_data
+
 
 def can_form_pattern(pattern, towels):
     pattern_count = Counter(pattern)
-    towels_count = Counter(''.join(towels))
-    
+    towels_count = Counter("".join(towels))
+
     for char in pattern_count:
         if towels_count[char] < pattern_count[char]:
             return False
     return True
 
+
 def count_combinations(pattern, towels):
     dp = [0] * (len(pattern) + 1)
     dp[0] = 1
-    
+
     # Iterate over each possible length of the pattern
     for i in range(1, len(pattern) + 1):
         for towel in towels:
-            if i >= len(towel) and pattern[i - len(towel):i] == towel:
+            if i >= len(towel) and pattern[i - len(towel) : i] == towel:
                 dp[i] += dp[i - len(towel)]
-    
+
     return dp[len(pattern)]
+
 
 # Function to find all combinations of towels that form patterns
 def find_combinations(towels, patterns):
     results = []
-    
+
     # For each pattern, check if it can be formed with infinite towels
     for pattern in patterns:
         if can_form_pattern(pattern, towels):
@@ -34,8 +38,9 @@ def find_combinations(towels, patterns):
         else:
             # If the pattern can't be formed, return 0
             results.append(0)
-    
+
     return results
+
 
 # Init challenge
 def solve():

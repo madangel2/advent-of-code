@@ -1,19 +1,21 @@
 from utils import get_data
 from utils.mapUtilsComplex import parse_map
 
+
 def isSquare(map, square_pos):
-    if(len(square_pos) != 4):
+    if len(square_pos) != 4:
         return False
 
     for i in range(len(square_pos)):
-        if not map.is_in_map(square_pos[i]) or map.get_item(square_pos[i]) != '#':
+        if not map.is_in_map(square_pos[i]) or map.get_item(square_pos[i]) != "#":
             return False
-        
+
     return True
 
+
 def getAllSquareAxisAligned(map):
-    all_possible_square_pos = map.find_all_items('#')
-    
+    all_possible_square_pos = map.find_all_items("#")
+
     max_square_size = min(map.width, map.height)
     squares = []
 
@@ -25,30 +27,31 @@ def getAllSquareAxisAligned(map):
 
     return set(squares)
 
+
 def getAllSquare(map):
-    tree_pos_set = set(map.find_all_items('#'))
+    tree_pos_set = set(map.find_all_items("#"))
     squares = set()
 
     # For each pair of positions, treat them as adjacent corners of a potential square
     for i, corner_a in enumerate(tree_pos_set):
-        for j, corner_b in enumerate(list(tree_pos_set)[i+1:], start=i+1):
+        for j, corner_b in enumerate(list(tree_pos_set)[i + 1 :], start=i + 1):
             # Vector from A to B (one side of the square)
             side = corner_b - corner_a
-            
+
             # Rotate 90 degrees using complex multiplication: multiply by 1j
             rotated_side = side * 1j
-            
+
             # Calculate the other two corners
             corner_c = corner_b + rotated_side
             corner_d = corner_a + rotated_side
-            
+
             # Quick fail: check if corners exist in the map before calling isSquare
             if corner_c not in tree_pos_set or corner_d not in tree_pos_set:
                 continue
-            
+
             # Create the square with all 4 corners
             square = [corner_a, corner_b, corner_c, corner_d]
-            
+
             # Validate the square (should always pass now due to pre-check)
             if isSquare(map, square):
                 # Normalize to avoid duplicates: sort corners to get canonical form
@@ -56,7 +59,7 @@ def getAllSquare(map):
                 squares.add(normalized)
 
     return squares
-    
+
 
 def solve():
     data = get_data(3)

@@ -1,28 +1,32 @@
-from utils import get_data
 from collections import defaultdict
 from math import ceil
+
+from utils import get_data
+
 
 def getRuleDict(input):
     lines = input.splitlines()
     rules = defaultdict(list)
     lastIndex = len(lines) - 1
     for idx, line in enumerate(lines):
-        if line :
+        if line:
             ruleSplit = line.split("|")
             rules[ruleSplit[0]].append(ruleSplit[1])
         else:
             lastIndex = idx
             break
-    
+
     return rules, lastIndex
 
-def getPageGroups(input,startIndex):
+
+def getPageGroups(input, startIndex):
     pageGroups = []
     lines = input.splitlines()
     for i in range(startIndex, len(lines)):
         pageGroups.append(lines[i].split(","))
-    
+
     return pageGroups
+
 
 def isValidGroup(group, rules):
     pageToWatch = []
@@ -33,11 +37,13 @@ def isValidGroup(group, rules):
             pageToWatch.extend(rules[p])
     return True
 
+
 def canComeBefore(val, otherVal, rules):
     for ov in otherVal:
         if val in rules[ov]:
             return False
     return True
+
 
 def fixGroup(group, rules):
     newGroup = []
@@ -49,16 +55,16 @@ def fixGroup(group, rules):
             i += 1
         newGroup.append(group[i])
         group.remove(group[i])
-    
+
     if not isValidGroup(newGroup, rules):
-         raise Exception("Could not fix group " + group)
+        raise Exception("Could not fix group " + group)
 
     return newGroup
 
-def getMiddleValue(arr):
-    return int(arr[ceil((len(arr))/2) - 1])
 
-    
+def getMiddleValue(arr):
+    return int(arr[ceil((len(arr)) / 2) - 1])
+
 
 def solve():
     res1 = 0
@@ -75,4 +81,3 @@ def solve():
             res2 += getMiddleValue(fixedGroup)
 
     return res1, res2
-

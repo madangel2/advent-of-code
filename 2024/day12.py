@@ -5,6 +5,7 @@ fullMap = [list(line) for line in data.splitlines()]
 posCheck = [(0, -1), (-1, 0), (0, 1), (1, 0)]
 posCheckDiag = [(-1, -1), (1, 1), (-1, 1), (1, -1)]
 
+
 def findSameNeighbors(pos, neighbors):
     if pos in neighbors or not isInBound(fullMap, pos):
         return neighbors
@@ -13,10 +14,14 @@ def findSameNeighbors(pos, neighbors):
 
     for moveY, moveX in posCheck:
         neighbor = (pos[0] + moveY, pos[1] + moveX)
-        if isInBound(fullMap, neighbor) and fullMap[neighbor[0]][neighbor[1]] == fullMap[pos[0]][pos[1]]:
+        if (
+            isInBound(fullMap, neighbor)
+            and fullMap[neighbor[0]][neighbor[1]] == fullMap[pos[0]][pos[1]]
+        ):
             findSameNeighbors(neighbor, neighbors)
 
     return neighbors
+
 
 def calcFencesPrice(group):
     totalFences = 0
@@ -29,6 +34,7 @@ def calcFencesPrice(group):
         totalFences += fences
 
     return totalFences * len(group)
+
 
 def calcFencesPrice2(group):
     totalFences = 0
@@ -46,7 +52,7 @@ def calcFencesPrice2(group):
                 totalFences += 1
 
     return totalFences * len(group)
-    
+
 
 def solve():
     groups = []
@@ -57,12 +63,12 @@ def solve():
             pos = (y, x)
             if pos in visited:
                 continue
-            
+
             group = findSameNeighbors(pos, [])
             groups.append(group)
             visited.extend(group)
 
     part1 = sum([calcFencesPrice(g) for g in groups])
     part2 = sum([calcFencesPrice2(g) for g in groups])
-    
+
     return part1, part2
