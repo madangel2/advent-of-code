@@ -1,5 +1,62 @@
 from collections import deque, defaultdict
 
+def get_all_distances(graph, start):
+    queue = deque([start])
+    distances = {start: 0}
+    
+    while queue:
+        node = queue.popleft()
+        for neighbor in graph[node]:
+            if neighbor not in distances:
+                distances[neighbor] = distances[node] + 1
+                queue.append(neighbor)
+    
+    return distances
+
+def find_middle_nodes(graph):
+    if not graph:
+        raise ValueError("The graph must contain at least one node.")
+
+    eccentricities = {}
+
+    for node in graph:
+        distances = get_all_distances(graph, node)
+
+        if len(distances) != len(graph):
+            raise ValueError("The graph must be connected.")
+
+        eccentricities[node] = max(distances.values())
+
+    radius = min(eccentricities.values())
+
+    return [
+        node
+        for node, eccentricity in eccentricities.items()
+        if eccentricity == radius
+    ]
+
+def find_middle_nodes(graph):
+    if not graph:
+        raise ValueError("The graph must contain at least one node.")
+
+    eccentricities = {}
+
+    for node in graph:
+        distances = get_all_distances(graph, node)
+
+        if len(distances) != len(graph):
+            raise ValueError("The graph must be connected.")
+
+        eccentricities[node] = max(distances.values())
+
+    radius = min(eccentricities.values())
+
+    return [
+        node
+        for node, eccentricity in eccentricities.items()
+        if eccentricity == radius
+    ]
+
 def reverse_graph(graph):
     result = {}
     for node in graph:
