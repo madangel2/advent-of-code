@@ -1,1 +1,3 @@
-TODO
+Seed: jshtfdmc
+Password start: 1345
+Password length: 16
