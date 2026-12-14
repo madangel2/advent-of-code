@@ -37,9 +37,10 @@ class ComplexMap:
     def get_all_positions(self):
         return self.map.keys()
 
-    def get_neighbors(self, position: complex):
+    def get_neighbors(self, position: complex, moves=allMoves):
         neighbors = []
-        for move in allMoves:
+
+        for move in moves:
             neighbor = position + move
             if neighbor in self.map:
                 neighbors.append(neighbor)
